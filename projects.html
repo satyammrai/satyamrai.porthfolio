@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="Satyam Design Portfolio – Showcasing UX/UI, E-commerce, Edtech, Medical & Restaurant Figma Designs." />
+  <title>Projects | Satyam Portfolio</title>
+  <link rel="icon" href="logo.png" type="image/png" />
+
+  <style>
+    /* Reset & base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen,
+        Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #1e1e2f;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2rem;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem 3rem;
+      background: #2a2a3e;
+      box-shadow: 0 6px 20px rgba(244, 244, 6, 0.2);
+      border-radius: 12px;
+      user-select: none;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      gap: 2rem;
+    }
+
+    .logo-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #f4f406;
+      transition: transform 0.3s ease;
+    }
+
+    .logo-circle:hover {
+      transform: rotate(10deg) scale(1.1);
+    }
+
+    nav {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+      letter-spacing: 1.2px;
+    }
+
+    nav a {
+      position: relative;
+      color: #cfcfd4;
+      text-decoration: none;
+      text-transform: uppercase;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(90deg, #f4f406, #ff040c);
+      transition: width 0.3s ease;
+      border-radius: 2px;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: #f4f406;
+    }
+
+    nav a:hover::after,
+    nav a:focus-visible::after {
+      width: 100%;
+    }
+
+    
+
+    /* Main content */
+    main {
+      max-width: 1000px;
+      margin: 0 auto;
+      flex-grow: 1;
+      padding-bottom: 3rem;
+    }
+
+    main h2 {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(90deg, #f4f406, #ff040c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      text-shadow: 0 0 8px #f4f406aa;
+      user-select: none;
+    }
+
+    p.subheading {
+      margin-bottom: 2.5rem;
+      color: #f4f406;
+      font-weight: 600;
+      font-size: 1.15rem;
+      text-align: center;
+      user-select: text;
+    }
+
+    /* Category section */
+    .category {
+      margin-bottom: 3rem;
+    }
+
+    .category h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      border-left: 6px solid #f4f406;
+      padding-left: 12px;
+      user-select: none;
+    }
+
+    /* Grid of images */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .grid img {
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(244, 244, 6, 0.25);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      cursor: pointer;
+      user-select: none;
+      display: block;
+    }
+
+    .grid img:hover,
+    .grid img:focus-visible {
+      transform: scale(1.07);
+      box-shadow: 0 10px 25px #f4f406;
+      outline: none;
+      z-index: 10;
+      position: relative;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #444;
+      text-align: center;
+      color: #aaa;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    footer .socials {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    footer .socials a {
+      color: #888;
+      font-size: 1.3rem;
+      transition: color 0.3s ease;
+    }
+
+    footer .socials a:hover,
+    footer .socials a:focus-visible {
+      color: #f4f406;
+      outline: none;
+    }
+  </style>
+
+  <!-- FontAwesome for social icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous" defer></script>
+</head>
+
+<body>
+  <header role="banner">
+    <img src="logo.png" alt="Logo" class="logo-circle" />
+    <nav role="navigation" aria-label="Primary Navigation">
+      <a href="index.html">home</a>
+      <a href="about.html">about me</a>
+      <a href="services.html">services</a>
+      <a href="projects.html" aria-current="page" class="active">projects</a>
+
+
+    </nav>
+    <div class="profile" tabindex="0" aria-label="User profile picture"></div>
+  </header>
+
+  <main role="main">
+    <h2>Projects</h2>
+    <p class="subheading">A curated collection of my design work, showcasing my skills and experience in UX/UI design.
+    </p>
+
+    <section class="category" aria-labelledby="cat-food">
+      <h3 id="cat-food">Food/Restaurant Figma</h3>
+      <div class="grid">
+        <img src="resturant/web1 (1).jpeg" alt="Restaurant website concept design 1" tabindex="0" />
+        <img src="resturant/web1 (2).jpeg" alt="Restaurant website concept design 2" tabindex="0" />
+        <img src="resturant/web1 (3).jpeg" alt="Restaurant website concept design 3" tabindex="0" />
+        <img src="resturant/web1 (4).jpeg" alt="Restaurant website concept design 4" tabindex="0" />
+        <img src="resturant/web1 (5).jpeg" alt="Restaurant website concept design 5" tabindex="0" />
+      </div>
+    </section>
+
+    <section class="category" aria-labelledby="cat-ecom">
+      <h3 id="cat-ecom">E-commerce</h3>
+      <div class="grid">
+        <img src="ecom/e1.png" alt="E-commerce homepage layout" tabindex="0" />
+        <img src="ecom/e2.png" alt="E-commerce product page design" tabindex="0" />
+        <img src="ecom/e3.png" alt="E-commerce checkout design" tabindex="0" />
+        <img src="ecom/e4.png" alt="E-commerce checkout design" tabindex="0" />
+        <img src="ecom/e5.png" alt="E-commerce checkout design" tabindex="0" />
+      </div>
+    </section>
+
+    <section class="category" aria-labelledby="cat-medical">
+      <h3 id="cat-medical">Medical</h3>
+      <div class="grid">
+        <img src="medical/h1.png" alt="Medical website design 1" tabindex="0" />
+        <img src="medical/h2.png" alt="Medical website design 2" tabindex="0" />
+        <img src="medical/h3.png" alt="Medical website design 3" tabindex="0" />
+        <img src="medical/h4.png" alt="Medical website design 4" tabindex="0" />
+        <img src="medical/h5.png" alt="Medical website design 5" tabindex="0" />
+        <img src="medical/h6.png" alt="Medical website design 6" tabindex="0" />
+      </div>
+    </section>
+
+    <section class="category" aria-labelledby="cat-edtech">
+      <h3 id="cat-edtech">Edtech</h3>
+      <div class="grid">
+        <img src="edtech-education/1.jpeg" alt="Edtech learning platform design 1" tabindex="0" />
+        <img src="edtech-education/2.jpeg" alt="Edtech learning platform design 2" tabindex="0" />
+        <img src="edtech-education/3.jpeg" alt="Edtech learning platform design 3" tabindex="0" />
+        <img src="edtech-education/4.jpeg" alt="Edtech learning platform design 4" tabindex="0" />
+        <img src="edtech-education/5.jpeg" alt="Edtech learning platform design 5" tabindex="0" />
+        <img src="edtech-education/6.jpeg" alt="Edtech learning platform design 6" tabindex="0" />
+        <img src="edtech-education/7.jpeg" alt="Edtech learning platform design 7" tabindex="0" />
+        <img src="edtech-education/8.jpeg" alt="Edtech learning platform design 8" tabindex="0" />
+        <img src="edtech-education/9.jpeg" alt="Edtech learning platform design 9" tabindex="0" />
+        <img src="edtech-education/10.jpeg" alt="Edtech learning platform design 10" tabindex="0" />
+        <img src="edtech-education/11.jpeg" alt="Edtech learning platform design 11" tabindex="0" />
+        <img src="edtech-education/12.jpeg" alt="Edtech learning platform design 12" tabindex="0" />
+        <img src="edtech-education/13.jpeg" alt="Edtech learning platform design 13" tabindex="0" />
+        <img src="edtech-education/14.jpeg" alt="Edtech learning platform design 14" tabindex="0" />
+        <img src="edtech-education/15.jpeg" alt="Edtech learning platform design 15" tabindex="0" />
+        <img src="edtech-education/16.jpeg" alt="Edtech learning platform design 16" tabindex="0" />
+        <img src="edtech-education/17.jpeg" alt="Edtech learning platform design 17" tabindex="0" />
+      </div>
+    </section>
+  </main>
+
+ <footer role="contentinfo">
+    <p>© 2025 Satyam Portfolio — Designed & Built by Satyam Rai</p>
+    <p>
+      Contact me:
+      <a href="mailto:satya12rai@gmail.com">Email</a> |
+      <a href="tel:+91 9958923926">Phone</a> |
+      <a href="https://www.linkedin.com/in/satyam_raii" target="_blank" rel="noopener noreferrer">LinkedIn</a> |
+      <a href="https://instagram.com/satya_raiii" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </p>
+  </footer>
+</body>
+
+</html>
